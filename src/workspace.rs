@@ -53,3 +53,88 @@ impl WindowManager {
     }
 }
 impl Default for WindowManager { fn default() -> Self { Self::new() } }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_create_window_manager() {
+        let wm = WindowManager::new();
+        assert_eq!(wm.workspace_count(), 1);
+        assert_eq!(wm.active_id(), 1);
+    }
+
+    #[test]
+    fn test_add_workspace() {
+        let mut wm = WindowManager::new();
+        let ws = Workspace::new(2, "Secondary");
+        wm.add_workspace(ws);
+        assert_eq!(wm.workspace_count(), 2);
+    }
+
+    #[test]
+    fn test_remove_workspace() {
+        let mut wm = WindowManager::new();
+        let ws = Workspace::new(2, "Secondary");
+        wm.add_workspace(ws);
+        wm.remove_workspace(2).unwrap();
+        assert_eq!(wm.workspace_count(), 1);
+    }
+
+    #[test]
+    fn test_remove_active_workspace_fails() {
+        let mut wm = WindowManager::new();
+        assert!(wm.remove_workspace(1).is_err());
+    }
+
+    #[test]
+    fn test_remove_nonexistent_workspace_fails() {
+        let mut wm = WindowManager::new();
+        assert!(wm.remove_workspace(99).is_err());
+    }
+
+    #[test]
+    fn test_switch_workspace() {
+        let mut wm = WindowManager::new();
+        let ws = Workspace::new(2, "Secondary");
+        wm.add_workspace(ws);
+        wm.switch_to(2).unwrap();
+        assert_eq!(wm.active_id(), 2);
+    }
+
+    #[test]
+    fn test_switch_nonexistent_workspace_fails() {
+        let mut wm = WindowManager::new();
+        assert!(wm.switch_to(99).is_err());
+    }
+
+    #[test]
+    fn test_workspace_windows() {
+        let mut wm = WindowManager::new();
+        let ws = Workspace::new(2, "Secondary");
+        let mut ws_mut = ws;
+        ws_mut.add_window(Window::new(1, "Terminal"));
+        ws_mut.add_window(Window::new(2, "Browser"));
+        wm.add_workspace(ws_mut);
+        let ws = wm.workspace_mut(2).unwrap();
+        assert_eq!(ws.window_count(), 2);
+        assert_eq!(ws.windows()[0].title, "Terminal");
+    }
+
+    #[test]
+    fn test_window_layout() {
+        let mut ws = Workspace::new(1, "Main");
+        assert_eq!(ws.layout, WindowLayout::Tiling);
+        ws.set_layout(WindowLayout::Floating);
+        assert_eq!(ws.layout, WindowLayout::Floating);
+    }
+
+    #[test]
+    fn test_active_workspace() {
+        let wm = WindowManager::new();
+        let active = wm.active_workspace().unwrap();
+        assert_eq!(active.id, 1);
+        assert_eq!(active.name, "Main");
+    }
+}
