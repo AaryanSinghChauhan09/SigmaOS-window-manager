@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! sigmaos-window-manager — SigmaOS window manager state CLI
 #![forbid(unsafe_code)]
 
