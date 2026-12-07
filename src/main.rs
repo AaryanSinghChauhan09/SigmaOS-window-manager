@@ -13,7 +13,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -107,8 +109,18 @@ fn main() {
             "workspaces" => {
                 let wm = load();
                 for ws in wm.workspaces() {
-                    let marker = if Some(ws.id) == wm.active_workspace().map(|w| w.id) { "*" } else { " " };
-                    println!("{} {} [{}] windows={}", marker, ws.id, ws.name, ws.window_count());
+                    let marker = if Some(ws.id) == wm.active_workspace().map(|w| w.id) {
+                        "*"
+                    } else {
+                        " "
+                    };
+                    println!(
+                        "{} {} [{}] windows={}",
+                        marker,
+                        ws.id,
+                        ws.name,
+                        ws.window_count()
+                    );
                 }
             }
             "ws" => {
@@ -119,7 +131,9 @@ fn main() {
                 match args[1].as_str() {
                     "add" => {
                         if args.len() < 4 {
-                            return Err("usage: sigmaos-window-manager ws add <id> <name> [layout]".into());
+                            return Err(
+                                "usage: sigmaos-window-manager ws add <id> <name> [layout]".into(),
+                            );
                         }
                         let id: u32 = args[2].parse().map_err(|_| "invalid id".to_string())?;
                         let layout = match args.get(4) {
@@ -161,11 +175,16 @@ fn main() {
                 match args[1].as_str() {
                     "add" => {
                         if args.len() != 5 {
-                            return Err("usage: sigmaos-window-manager win add <ws-id> <win-id> <title>".into());
+                            return Err(
+                                "usage: sigmaos-window-manager win add <ws-id> <win-id> <title>"
+                                    .into(),
+                            );
                         }
                         let wsid: u32 = args[2].parse().map_err(|_| "invalid ws id".to_string())?;
-                        let winid: u32 = args[3].parse().map_err(|_| "invalid win id".to_string())?;
-                        let ws = wm.workspace_mut(wsid)
+                        let winid: u32 =
+                            args[3].parse().map_err(|_| "invalid win id".to_string())?;
+                        let ws = wm
+                            .workspace_mut(wsid)
                             .ok_or_else(|| format!("workspace {wsid} not found"))?;
                         ws.add_window(Window::new(winid, &args[4]));
                         save(&wm)?;
@@ -173,11 +192,15 @@ fn main() {
                     }
                     "remove" => {
                         if args.len() != 4 {
-                            return Err("usage: sigmaos-window-manager win remove <ws-id> <win-id>".into());
+                            return Err(
+                                "usage: sigmaos-window-manager win remove <ws-id> <win-id>".into(),
+                            );
                         }
                         let wsid: u32 = args[2].parse().map_err(|_| "invalid ws id".to_string())?;
-                        let winid: u32 = args[3].parse().map_err(|_| "invalid win id".to_string())?;
-                        let ws = wm.workspace_mut(wsid)
+                        let winid: u32 =
+                            args[3].parse().map_err(|_| "invalid win id".to_string())?;
+                        let ws = wm
+                            .workspace_mut(wsid)
                             .ok_or_else(|| format!("workspace {wsid} not found"))?;
                         ws.remove_window(winid);
                         save(&wm)?;
@@ -188,12 +211,16 @@ fn main() {
             }
             "layout" => {
                 if args.len() != 3 {
-                    return Err("usage: sigmaos-window-manager layout <ws-id> <tiling|floating|fullscreen>".into());
+                    return Err(
+                        "usage: sigmaos-window-manager layout <ws-id> <tiling|floating|fullscreen>"
+                            .into(),
+                    );
                 }
                 let wsid: u32 = args[1].parse().map_err(|_| "invalid ws id".to_string())?;
                 let layout = parse_layout(&args[2])?;
                 let mut wm = load();
-                let ws = wm.workspace_mut(wsid)
+                let ws = wm
+                    .workspace_mut(wsid)
                     .ok_or_else(|| format!("workspace {wsid} not found"))?;
                 ws.set_layout(layout.clone());
                 save(&wm)?;
