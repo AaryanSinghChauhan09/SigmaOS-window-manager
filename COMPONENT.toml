@@ -6,3 +6,9 @@ tier = 5
 owner = "SigmaOS Team"
 purpose = "Wayland-compatible tiling and floating window management"
 dependencies = ["SigmaOS-display-manager", "SigmaOS-session-manager"]
+
+[consolidation]
+status = "consolidated"
+into = "SigmaOS-window-management-library"
+date = "2026-12-07"
+note = "Generated scaffold stub; working implementation already exists in SigmaOS-window-management-library. Repo archived (reversible via unarchive)."
