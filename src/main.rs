@@ -151,7 +151,7 @@ fn main() {
                             return Err("usage: sigmaos-window-manager ws remove <id>".into());
                         }
                         let id: u32 = args[2].parse().map_err(|_| "invalid id".to_string())?;
-                        wm.remove_workspace(id).map_err(|e| e)?;
+                        wm.remove_workspace(id)?;
                         save(&wm)?;
                         println!("workspace {} removed", args[2]);
                     }
@@ -160,7 +160,7 @@ fn main() {
                             return Err("usage: sigmaos-window-manager ws switch <id>".into());
                         }
                         let id: u32 = args[2].parse().map_err(|_| "invalid id".to_string())?;
-                        wm.switch_to(id).map_err(|e| e)?;
+                        wm.switch_to(id)?;
                         save(&wm)?;
                         println!("switched to workspace {}", args[2]);
                     }
