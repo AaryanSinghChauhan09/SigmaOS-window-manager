@@ -1,4 +1,4 @@
-# AGENTS.md — SigmaOS-SigmaOS-window-manager
+# AGENTS.md — SigmaOS-window-manager
 
 Machine-readable rules for AI agents working in this repository.
 
