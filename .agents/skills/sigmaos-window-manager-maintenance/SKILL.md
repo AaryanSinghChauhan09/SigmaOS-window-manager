@@ -1,6 +1,6 @@
 ---
 name: sigmaos-window-manager-maintenance
-description: Maintain SigmaOS-window-manager (system): Maintain SigmaOS-window-manager implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-window-manager (system): Maintain SigmaOS-window-manager implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-window-manager Maintenance & Parity Skill
