@@ -4,7 +4,7 @@ Wayland-compatible tiling and floating window management
 
 ## Overview
 
-`SigmaOS-window-manager` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-window-manager` — Wayland-compatible tiling and floating window management. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
