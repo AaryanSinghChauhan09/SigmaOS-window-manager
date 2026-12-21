@@ -5,6 +5,12 @@
 - **Implementation:** Rust crate — 6 source file(s), ~593 non-empty LOC
 - **Tests:** `tests/` present
 
+## Status
+
+**consolidated** — consolidated into `SigmaOS-window-management-library`
+
+Generated scaffold stub; working implementation already exists in SigmaOS-window-management-library. Repo archived (reversible via unarchive).
+
 ## CLI
 
 ```
