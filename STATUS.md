@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Tiling and stacking window manager for SigmaOS managing workspaces, focus, layouts, and keybindings
+- **Description:** Wayland-compatible tiling and floating window management
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-window-manager` · Version `0.1.0` · Kind `window_manager` · Category `Desktop/UI`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
