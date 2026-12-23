@@ -4,7 +4,6 @@ description = "Wayland-compatible tiling and floating window management"
 language = "rust"
 license = "GPL-3.0-or-later"
 version = "0.1.0"
-maturity = "alpha"
 tier = 5
 owner = "SigmaOS Team"
 purpose = "Wayland-compatible tiling and floating window management"
